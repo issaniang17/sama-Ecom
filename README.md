@@ -1,70 +1,127 @@
-# sama-Ecom 
+# sama-Ecom
 
-sama-Ecom est un site e-commerce qui utilise un fake api pour presenter ses produits
+Application e-commerce moderne construite avec React, TypeScript et Vite. Elle présente une boutique responsive alimentée par une API simulée (_fake API_) et inclut un espace d’administration pour gérer les produits.
 
-## React Compiler
+**Démo :** [sama-ecom.vercel.app](https://sama-ecom.vercel.app)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Fonctionnalités
 
-## Expanding the ESLint configuration
+- Catalogue de produits
+- Filtrage des produits par catégories
+- Pages de détail des produits
+- Navigation entre les sections de la boutique
+- Présentation des informations, FAQ, blog et contact
+- Interface d’administration
+- Connexion administrateur
+- Consultation, ajout et modification de produits
+- Notifications utilisateur avec Sonner
+- Page d’erreur 404
+- Interface responsive
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Pages disponibles
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Route | Description |
+|---|---|
+| `/` | Page d’accueil |
+| `/boutique` | Catalogue complet |
+| `/boutique/:slug` | Produits d’une catégorie |
+| `/boutique/:slug/:produit` | Détail d’un produit |
+| `/a-propos` | À propos |
+| `/faq` | Questions fréquentes |
+| `/blog` | Blog |
+| `/contact` | Contact |
+| `/login` | Connexion administrateur |
+| `/admin/mes-produits` | Gestion des produits |
+| `/admin/add-product` | Ajout d’un produit |
+| `/admin/update-product` | Modification d’un produit |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Technologies
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- React 19
+- TypeScript
+- Vite
+- React Router
+- Tailwind CSS
+- Axios
+- shadcn/ui et Base UI
+- Lucide React et React Icons
+- Sonner
+- ESLint
 
+## Structure du projet
+
+```text
+src/
+├── assets/          # Images et ressources statiques
+├── components/      # Composants réutilisables
+│   ├── fetchApi/    # Requêtes et récupération des données
+│   ├── formulaire/  # Composants de formulaires
+│   └── ui/          # Composants d’interface
+├── constante/       # Constantes de l’application
+├── lib/             # Fonctions utilitaires
+├── pages/           # Pages publiques et administration
+├── types/           # Types TypeScript
+├── App.tsx          # Configuration des routes
+├── index.css        # Styles globaux
+└── main.tsx         # Point d’entrée React
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Prérequis
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Node.js 20 ou supérieur
+- npm
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Installation
 
+Cloner le dépôt :
+
+```bash
+git clone https://github.com/issaniang17/sama-Ecom.git
+cd sama-Ecom
 ```
+
+Installer les dépendances :
+
+```bash
+npm install
+```
+
+Lancer le serveur de développement :
+
+```bash
+npm run dev
+```
+
+Le site est ensuite accessible à l’adresse indiquée par Vite, généralement `http://localhost:5173`.
+
+## Scripts disponibles
+
+| Commande | Description |
+|---|---|
+| `npm run dev` | Lance le serveur de développement |
+| `npm run build` | Vérifie les types et génère le build de production |
+| `npm run preview` | Prévisualise localement le build de production |
+| `npm run lint` | Analyse le code avec ESLint |
+
+## Build de production
+
+```bash
+npm run build
+npm run preview
+```
+
+Les fichiers générés sont placés dans le dossier `dist/`.
+
+## API
+
+L’application utilise une fake API pour présenter les produits. Les données sont récupérées depuis les composants situés dans `src/components/fetchApi/`.
+
+> Les informations administratives sont destinées à une démonstration frontend. Une connexion persistante ou une API métier complète n’est pas assurée sans backend supplémentaire.
+
+## Auteur
+
+Développé par [issaniang17](https://github.com/issaniang17).
+
+## Licence
+
+Ce projet ne contient pas de licence pour le moment.
