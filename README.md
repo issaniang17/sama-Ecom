@@ -1,6 +1,6 @@
 # sama-Ecom
 
-Application e-commerce moderne construite avec React, TypeScript et Vite. Elle présente une boutique responsive alimentée par une API simulée (_fake API_) et inclut un espace d’administration pour gérer les produits.
+Application e-commerce moderne construite avec React, TypeScript et Vite. Elle présente une boutique responsive alimentée par une API simulée (dummyjson.com) et inclut un espace d’administration pour gérer les produits.
 
 **Démo :** [sama-ecom.vercel.app](https://sama-ecom.vercel.app)
 
